@@ -119,6 +119,6 @@ Start with `GET /api/health?deep=1` (open, no secrets). More incidents, with wha
 | 429 `rate_limited` | more than 5 searches in an hour | wait `retry_after_s` |
 | Replies are a "could not work out what you need" clarification and the run shows `model_error` | the Gemini key is wrong, out of quota, or Groq is the only provider and is out | check the key; set `LLM_FALLBACKS`; see the run's `providers` |
 | A search returns few or no leads | the pages hide contacts (images, forms) or robots.txt blocked them | expected: the measured median is 3 leads and 1 verified; use a broader query |
-| The first visit takes a minute | a free Render service was asleep | keep-warm monitor, see RUNBOOK.md |
+| The first visit takes a minute | a free Render service was asleep | a 5-minute external uptime monitor on `/api/health` (the repo's GitHub Actions job is not reliable enough), see RUNBOOK.md |
 | `brand load` says "not loaded" | the pack has an error | read the listed lines; each names a field or a fact |
 | Calls end `incomplete` after many turns | the simulated partner never agreed (the stage machine stops at `CALL_MAX_TURNS`) | not a fault; read the transcript |

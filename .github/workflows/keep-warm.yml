@@ -1,8 +1,9 @@
 name: Keep the demo warm
 
 # Render's free web service sleeps after 15 idle minutes and takes about a minute to wake.
-# This pings the open, shallow health check every 5 minutes (GitHub's shortest cron interval;
-# runs can start a few minutes late). It never uses ?deep=1, so Atlas, Qdrant and the model
+# This pings the open, shallow health check. The cron asks for every 5 minutes (GitHub's shortest
+# interval), but on 19 Dec GitHub started it only about every 4 hours, so it does NOT keep the host
+# awake; use an external monitor (docs/RUNBOOK.md). It never uses ?deep=1, so Atlas, Qdrant and the model
 # budget are not touched. The repository is public, so the minutes are free.
 
 on:
