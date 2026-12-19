@@ -9,7 +9,7 @@
 [![CI](https://github.com/lokifergusion9/cpg-partner-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/lokifergusion9/cpg-partner-agents/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-multi--agent-1C3C3C)
-![Tests](https://img.shields.io/badge/offline%20tests-1%2C600%2B-2ea44f)
+![Tests](https://img.shields.io/badge/offline%20tests-1%2C700%2B-2ea44f)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <a href="https://youtu.be/04sACBm7dv0">
@@ -222,7 +222,7 @@ Stages: opening → discovery → qualification → pitch → handoff → closin
 4. **The call agent says it is an AI and claims only approved facts.** If no approved fact answers a question, it says the founder will answer it in the meeting.
 5. **Free to run.** Gemini by default, Groq and Ollama by configuration, a provider per role with a fallback chain, an on-disk reply cache and per-provider rate pacing.
 
-The reasoning behind each choice is in 29 short ADRs in [docs/DECISIONS.md](docs/DECISIONS.md).
+The reasoning behind each choice is in 33 short ADRs in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 </details>
 
@@ -231,7 +231,7 @@ The reasoning behind each choice is in 29 short ADRs in [docs/DECISIONS.md](docs
 ## 🧪 Tests and evals
 
 ```bash
-uv run pytest                                   # 1,600+ tests, fully offline, no keys
+uv run pytest                                   # 1,700+ tests, fully offline, no keys
 uv run ruff check . && uv run mypy src          # lint and strict types, also run in CI
 uv run python -m eval.run --suite routing       # also: extraction, retrieval, injection, kb, calls, e2e
 uv run python -m eval.gate                      # the small live eval a pull request must pass
@@ -246,10 +246,10 @@ Tests use fake chat models, `respx`, an in-memory Qdrant and an in-memory reposi
 - **The call partners are simulated** (or typed by you). Simulated personas are easier than real people, which is why some of them are adversarial. No real call has been placed.
 - **Small, single-author datasets** (10 to 80 items per suite), no second reviewer, one run per number. With a free-tier model that changes between runs, a difference of one item is noise.
 - **The extraction set is skewed** toward retailers and distributors (brokers with a public contact are scarce): 13 retailers, 12 distributors, 4 brokers, 1 manufacturer.
-- **Free tiers shape the project**: about 500 Gemini requests and 200K Groq tokens a day, so a full eval pass spans several days.
-- **The judge of the soft call rules is not validated.** Ten of the 20 labelled transcripts have human labels; the other ten have only model labels. No soft-rule rate is quoted for that reason (see "Judge-based numbers" above and EVAL §8).
-- **The customer guide was tested only by an AI assistant.** `docs/CUSTOMER_GUIDE.md` was followed on a fresh clone with a fake model, not by someone who had never seen the repo.
-- **The hosted demo sleeps.** On Render's free plan the first visit after an idle spell took 68 seconds on 8 Dec; a visit a few minutes later took about a second. There is no uptime monitor yet.
+- **Free tiers shape the project**: about 500 Gemini requests a day, and a Groq free-tier organisation that allowed 200K tokens a day on 8 Dec but only 100 requests a day on 19 Dec, so a full eval pass spans several days. For that reason the Groq call-agent comparison covers 4 of the 20 test personas (EVAL §8, A10) and the models stay on Gemini.
+- **The judge of the soft call rules is not validated, and that is final for this version.** Ten of the 20 labelled transcripts have human labels; the other ten have only model labels (two models, never a person). Independent human labelling was not done, so no soft-rule rate is quoted anywhere in this README (see "Judge-based numbers" above and EVAL §8).
+- **The customer guide was tested only by an AI assistant.** `docs/CUSTOMER_GUIDE.md` section 2 was followed on a fresh clone with a fake model twice (Windows PowerShell on 7 Dec, macOS on 19 Dec), not by someone who had never seen the repo and not with a real model key.
+- **The hosted demo sleeps.** On Render's free plan the first visit after an idle spell took 68 seconds on 8 Dec; a visit a few minutes later took about a second. A scheduled GitHub Actions job (`.github/workflows/keep-warm.yml`) now pings `/api/health` every 5 minutes to keep it awake; GitHub can start such runs a few minutes late, so a first visit after a long gap may still be slow.
 - **The call agent's test accuracy is 0.65** on 20 simulated calls, below the 0.85 target, with 0 hard-rule violations. One simulated persona (a partner who should ask to stop being called) never asked, which pulls the opt-out figure to 0.5.
 
 ## 📁 Repository

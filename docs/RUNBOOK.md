@@ -69,8 +69,8 @@ It is open and carries no secret. `mongo` / `qdrant` are `ok` or `down` (3 s tim
 
 Render's free web service **spins down after 15 idle minutes** and takes about a minute to wake. It also gets **750 free instance hours per workspace per calendar month** (checked on Render's pricing pages, 29 Nov 2026). One service running all month is about 720-744 hours, so a keep-warm monitor fits **only if this is the only free web service in the workspace**; a second free service would run the hours out and suspend until next month.
 
-Set-up (needs your account; I did not do it):
+**Set-up (done 19 Dec 2026, no account needed):** `.github/workflows/keep-warm.yml` is a scheduled GitHub Actions job (`*/5 * * * *`, also runnable by hand) that calls `https://cpg-partner-agents.onrender.com/api/health` with `curl --fail --max-time 120 --retry 2`. It uses the shallow check, never `?deep=1` (that pings Atlas and Qdrant each time). The repository is public, so the Actions minutes are free. A run that fails shows red in the Actions tab.
 
-1. Create a free UptimeRobot account (its free plan: 50 monitors, 5-minute checks; check its terms if you use it commercially).
-2. Add an HTTP(s) monitor for `https://cpg-partner-agents.onrender.com/api/health`, every 5 minutes. Do **not** monitor `?deep=1` (it pings Atlas and Qdrant every time; and an outage would page you for a store, which is what you want, but it keeps Atlas awake too: your call).
-3. After an idle hour, open the live URL: it should answer in seconds, not a minute. Record the time in the TASKS progress log.
+Limits, stated plainly: GitHub's scheduler is best effort and can start a run several minutes late or skip one under load, and it disables scheduled workflows after 60 days with no repository activity. So the 15-minute sleep can still happen now and then; the monitor makes it rare, not impossible. If you prefer a dedicated monitor (UptimeRobot's free plan: 50 monitors, 5-minute checks), add an HTTP(s) monitor on the same URL; the two together are fine.
+
+**Measured:** see the TASKS progress log (19 Dec) for the response time of the live URL after the job had been running.

@@ -9,7 +9,7 @@ For the engineer who will deploy this for a food or consumer-goods brand. You do
 | For | Account | Free tier (as used here) | Needed? |
 |---|---|---|---|
 | Models | [Google AI Studio](https://aistudio.google.com/apikey) key (Gemini `gemini-3.5-flash-lite`) | 15 requests a minute, 500 a day (observed; check Google's page) | yes |
-| Second model provider, fallback and the simulated partner | [Groq](https://console.groq.com/keys) (`openai/gpt-oss-20b`) | 30 requests a minute, 1,000 a day, 8,000 tokens a minute, 200,000 tokens a day (observed) | recommended |
+| Second model provider, fallback and the simulated partner | [Groq](https://console.groq.com/keys) (`openai/gpt-oss-20b`) | 30 requests a minute, 8,000 tokens a minute; per day it allowed 1,000 requests and 200,000 tokens on 8 Dec but only **100 requests** on 19 Dec for the same kind of account (observed: the limit changes, check the console) | recommended |
 | Live web search | [Tavily](https://tavily.com) | free signup; check its current monthly credits | for live search (or `SEARCH_PROVIDER=ddg`, no key) |
 | Data stores for a hosted deployment | MongoDB Atlas M0, Qdrant Cloud free cluster | a free cluster each (check the sizes on their pricing pages) | only when hosted (locally both run in the process) |
 | Embeddings on a 512 MB host | Cloudflare Workers AI | 10,000 neurons a day (about 5 million tokens for this model) | only on a small host |
