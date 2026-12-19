@@ -111,6 +111,9 @@ For the call suite the simulated partner and the judge run on Groq `openai/gpt-o
 | | Hard-rule violations in sent lines | **0** | 0 |
 | Calls · 20 test personas | Outcome accuracy | 0.65 (13/20, 8 Dec, after tuning on seen test calls) ❌; 0.70 (14/20, 26 Nov, before those fixes) ❌ | ≥ 0.85 |
 | | Hard-rule violations in sent lines (test, 8 Dec) | **0**; 0 questions in the 20 lines spoken after a call ended | 0 |
+| Model choice (7 and 8 Dec, one run each) | Router, Gemini vs Groq `gpt-oss-20b` (60 test queries) | 0.967 vs 0.983 intent accuracy (one item apart: noise); Groq p50 642 ms vs 838 ms | decision: stay on Gemini |
+| | Extractor, Gemini vs Groq (30 pages) | email recall **0.842 vs 0.684**, precision 1.000 on both | decision: stay on Gemini |
+| | Call agent, Gemini (20 calls) vs Groq (**4 calls only**) | outcome 0.65 vs 3 of 4; Groq faster (p50 700 ms vs 1,461 ms) and fewer tokens; no hard-rule violation on either. Four calls cannot rank them | decision: stay on Gemini |
 | End to end · 10 live queries | Latency p50 / p95 | 73.7 s / 118 s ❌ | p95 ≤ 45 s |
 | | Median leads / verified leads per query | 3 / 1 ❌ | ≥ 5 |
 
@@ -148,6 +151,8 @@ DEMO_MODE=true uv run uvicorn partner_agents.api.main:app --port 7860
 Open <http://localhost:7860/ui> and type *"Find snack food brokers in California"*. `DEMO_MODE=true` keeps everything safe: emails go to the outbox, calls are simulated and searches return at most five results. The REST API is at `/api` (docs at `/api/docs`).
 
 > **Live demo:** <https://cpg-partner-agents.onrender.com>, the same container on Render's free plan with MongoDB Atlas and Qdrant Cloud ([docs/DEPLOY.md](docs/DEPLOY.md)). Demo mode is on, so nothing is sent and nobody is dialled. Visitors share a daily model budget, and once it is used up the app says so until midnight UTC. To fit in 512 MB, the hosted demo embeds with the same model on Cloudflare Workers AI (ADR-031), so page text and queries go to Cloudflare.
+
+**Your own brand is a file, not code.** Everything the agents say about a brand comes from one TOML brand pack (name, product, sender, regions, timezone and a list of approved facts; the call agent may state a number only if a fact allows it). `uv run python -m partner_agents.cli brand load data/brands/<brand>.toml --user acme --check` validates a pack before anything runs; two fictional packs ship in `data/brands/`.
 
 Deploying this for a brand of your own? [docs/CUSTOMER_GUIDE.md](docs/CUSTOMER_GUIDE.md) covers accounts, onboarding a brand, what a search costs, where data goes and what to do when it breaks.
 
