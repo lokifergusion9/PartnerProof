@@ -1,4 +1,4 @@
-# HLD: CPG Partner Agents
+# HLD: PartnerProof
 
 | | |
 |---|---|

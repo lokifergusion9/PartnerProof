@@ -269,7 +269,7 @@ def test_the_ui_is_served_at_ui_next_to_the_api(client: AsyncQdrantClient) -> No
     with TestClient(create_app(make_deps(client))) as web:
         page = web.get("/ui/")
         assert page.status_code == 200 and "text/html" in page.headers["content-type"]
-        assert "CPG Partner Agents" in page.text
+        assert "PartnerProof" in page.text
         assert web.get("/api/health").json()["status"] == "ok"  # the lifespan still ran
         home = web.get("/", follow_redirects=False)
         assert home.status_code == 307 and home.headers["location"] == "/ui/"

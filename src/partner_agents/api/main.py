@@ -54,7 +54,7 @@ def create_app(
             await owned.aclose()  # the app owns the dependencies it is given
 
     app = FastAPI(
-        title="CPG Partner Agents",
+        title="PartnerProof",
         lifespan=lifespan,
         docs_url="/api/docs",
         openapi_url="/api/openapi.json",

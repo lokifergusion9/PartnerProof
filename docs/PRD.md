@@ -1,4 +1,4 @@
-# PRD: CPG Partner Agents
+# PRD: PartnerProof
 
 | | |
 |---|---|

@@ -437,9 +437,9 @@ def build_ui(get_ctx: Callable[[], Context], demo_mode: bool = False) -> gr.Bloc
         return update[:-1]  # no text box to clear
 
     # delete_cache: Gradio keeps a playback copy of the voice reply; remove it soon (ADR-021).
-    with gr.Blocks(title="CPG Partner Agents", delete_cache=(60, 120)) as ui:
+    with gr.Blocks(title="PartnerProof", delete_cache=(60, 120)) as ui:
         gr.Markdown(
-            "# CPG Partner Agents\nFind partners, check their contacts against the source page, "
+            "# PartnerProof\nFind partners, check their contacts against the source page, "
             "and approve every message before it leaves."
         )
         if demo_mode:

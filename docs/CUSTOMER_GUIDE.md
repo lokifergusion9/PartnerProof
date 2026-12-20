@@ -1,4 +1,4 @@
-# Customer guide: running CPG Partner Agents for a brand
+# Customer guide: running PartnerProof for a brand
 
 For the engineer who will deploy this for a food or consumer-goods brand. You do not need to have read the repository. It covers what you need, how to get a demo running, how to put a new brand in, what it costs, where the data goes, what it will never do, and what to do when it breaks.
 

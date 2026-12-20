@@ -1,4 +1,4 @@
-# EVAL: CPG Partner Agents
+# EVAL: PartnerProof
 
 | | |
 |---|---|

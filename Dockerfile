@@ -1,4 +1,4 @@
-# CPG Partner Agents: one image for the API (/api) and the Gradio UI (/ui).
+# PartnerProof: one image for the API (/api) and the Gradio UI (/ui).
 #
 #   docker build -t cpg-partner-agents .
 #   docker run -p 7860:7860 --env-file .env cpg-partner-agents      # then open /ui, GET /api/health

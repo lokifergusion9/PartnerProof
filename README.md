@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🍪 CPG Partner Agents
+# 🍪 PartnerProof
+
+**Verified Partner Discovery for CPG Brands**
 
 ### AI agents that find a food brand its first retail partners, without making anything up.
 
