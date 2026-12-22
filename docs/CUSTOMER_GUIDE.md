@@ -22,7 +22,7 @@ Limits come from each vendor and change; the figures above are the ones the proj
 You need Python 3.12 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/lokifergusion9/cpg-partner-agents.git && cd cpg-partner-agents
+git clone https://github.com/lokifergusion9/PartnerProof.git && cd PartnerProof
 uv sync
 cp .env.example .env          # set GEMINI_API_KEY; TAVILY_API_KEY, or SEARCH_PROVIDER=ddg
 uv run python -m partner_agents.kb.ingest            # load the knowledge base once

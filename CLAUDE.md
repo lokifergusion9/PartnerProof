@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-**PartnerProof** (Verified Partner Discovery for CPG Brands; the repository and package keep the names `cpg-partner-agents` and `partner_agents`) is a LangGraph multi-agent system. It finds B2B partners (retailers, distributors, brokers) for Consumer Packaged Goods brands on the live web, extracts **verified** contact data, drafts outreach that a human must approve before anything leaves the system, and runs a **stage-controlled call agent** that qualifies a partner and books a meeting with the brand founder. It runs entirely on free tiers and local models. It is a portfolio project and uses public data only. The plan is 4 weeks (2026-11-01 → 2026-11-28, `docs/TASKS.md`).
+**PartnerProof** (Verified Partner Discovery for CPG Brands; the GitHub repository is `PartnerProof`; the Python package stays `partner_agents` and the Render service and URL stay `cpg-partner-agents`) is a LangGraph multi-agent system. It finds B2B partners (retailers, distributors, brokers) for Consumer Packaged Goods brands on the live web, extracts **verified** contact data, drafts outreach that a human must approve before anything leaves the system, and runs a **stage-controlled call agent** that qualifies a partner and books a meeting with the brand founder. It runs entirely on free tiers and local models. It is a portfolio project and uses public data only. The plan is 4 weeks (2026-11-01 → 2026-11-28, `docs/TASKS.md`).
 
 There are three agents:
 - **Charlie** routes queries and answers CPG questions.

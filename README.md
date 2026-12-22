@@ -8,7 +8,7 @@
 
 **Search the web for partners → verify every contact against its source page → draft outreach a human approves → qualify the partner on a call.**
 
-[![CI](https://github.com/lokifergusion9/cpg-partner-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/lokifergusion9/cpg-partner-agents/actions/workflows/ci.yml)
+[![CI](https://github.com/lokifergusion9/PartnerProof/actions/workflows/ci.yml/badge.svg)](https://github.com/lokifergusion9/PartnerProof/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-multi--agent-1C3C3C)
 ![Tests](https://img.shields.io/badge/offline%20tests-1%2C700%2B-2ea44f)
@@ -143,7 +143,7 @@ For the call suite the simulated partner and the judge run on Groq `openai/gpt-o
 You need Python 3.12, [uv](https://docs.astral.sh/uv/) and a free [Gemini API key](https://aistudio.google.com/apikey).
 
 ```bash
-git clone https://github.com/lokifergusion9/cpg-partner-agents.git && cd cpg-partner-agents
+git clone https://github.com/lokifergusion9/PartnerProof.git && cd PartnerProof
 uv sync
 cp .env.example .env        # set GEMINI_API_KEY; TAVILY_API_KEY for live web search (or SEARCH_PROVIDER=ddg)
 uv run python -m partner_agents.kb.ingest                         # load the CPG knowledge base
